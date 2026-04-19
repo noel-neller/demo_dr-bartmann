@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unser Team – Hausarztpraxis Dr. Bartmann Aschaffenburg</title>
+  <meta name="description" content="Lernen Sie das erfahrene Team der Hausarztpraxis Dr. Bartmann in Aschaffenburg kennen: Dr. Stephan Bartmann, VERAH-Fachkräfte und medizinische Fachangestellte.">
+  <link rel="canonical" href="https://www.dr-bartmann.com/praxis/team/">
+  <meta property="og:title" content="Unser Team – Hausarztpraxis Dr. Bartmann">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 900px) { .team-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 560px)  { .team-grid { grid-template-columns: 1fr; } }
+    .team-card-lg {
+      background: var(--white); border: 2px solid var(--gold);
+      border-radius: var(--radius-lg); padding: 40px 32px;
+      display: grid; grid-template-columns: 140px 1fr; gap: 32px; align-items: start;
+      box-shadow: var(--shadow-md); margin-bottom: 48px;
+    }
+    .team-card-lg .team-avatar { width: 140px; height: 140px; border: 4px solid var(--gold); }
+    .team-card-lg .team-card__name { font-size: 1.5rem; }
+    .team-card-lg .team-card__role { font-size: .95rem; }
+    .cert-pill {
+      display: inline-block; background: rgba(42,122,140,.1); color: var(--teal);
+      border: 1px solid rgba(42,122,140,.2); padding: 3px 12px; border-radius: 100px;
+      font-size: .75rem; font-weight: 700; letter-spacing: .04em; margin: 3px 2px;
+    }
+    @media (max-width: 640px) {
+      .team-card-lg { grid-template-columns: 1fr; text-align: center; }
+      .team-card-lg .team-avatar { margin: 0 auto; }
+    }
+    .verah-box {
+      background: linear-gradient(135deg, rgba(42,122,140,.06), rgba(30,58,95,.06));
+      border: 1px solid rgba(42,122,140,.2); border-radius: var(--radius-lg);
+      padding: 36px; margin: 48px 0 0;
+    }
+    .verah-box h3 { color: var(--navy); margin-bottom: 12px; }
+    .verah-def { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .verah-def-item { display: flex; gap: 8px; font-size: .93rem; }
+    .verah-def-item strong { color: var(--teal); min-width: 48px; }
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Dr. Bartmann</span>
+        <span class="nav__logo-sub">Hausarztpraxis · Seit 1904</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="sprechzeiten.html">Sprechzeiten</a></li>
+        <li class="nav__drop">
+          <button class="nav__drop-btn">Praxis <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="nav__drop-menu">
+            <a href="praxis.html">Über uns</a>
+            <a href="team.html" class="active">Unser Team</a>
+            <a href="fachgebiete.html">Fachgebiete</a>
+            <a href="leistungen.html">Leistungen</a>
+          </div>
+        </li>
+        <li><a href="rezepte.html">Rezepte</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="nav__cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Jetzt Termin buchen
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a href="index.html">Startseite</a>
+    <a href="sprechzeiten.html">Sprechzeiten</a>
+    <a href="praxis.html">Über uns</a>
+    <a href="team.html">Unser Team</a>
+    <a href="fachgebiete.html">Fachgebiete</a>
+    <a href="leistungen.html">Leistungen</a>
+    <a href="rezepte.html">Rezepte</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="nav__cta">Jetzt Termin buchen</a>
+  </div>
+</nav>
+
+<nav class="breadcrumb"><div class="container"><div class="breadcrumb__inner">
+  <a href="index.html">Startseite</a>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  <a href="praxis.html">Praxis</a>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  <span aria-current="page">Unser Team</span>
+</div></div></nav>
+
+<header class="page-header">
+  <div class="container">
+    <div class="heritage-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Unser Team
+    </div>
+    <h1>Menschen, denen Sie vertrauen können.</h1>
+    <p>Sieben engagierte Fachkräfte sorgen täglich dafür, dass Sie die bestmögliche Versorgung erhalten — mit Fachkenntnis, Herz und Respekt.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section section--white">
+    <div class="container">
+
+      <!-- Arzt -->
+      <div class="team-card-lg" role="article" aria-labelledby="arzt-name">
+        <div class="team-avatar" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <div class="team-card__role">Praxisinhaber &amp; Facharzt</div>
+          <h2 id="arzt-name" class="team-card__name" style="font-size:1.6rem;">Dr. med. Dipl. biol. Stephan Bartmann</h2>
+          <div style="margin: 10px 0 16px;">
+            <span class="cert-pill">Facharzt für Allgemeinmedizin</span>
+            <span class="cert-pill">Dipl. biol.</span>
+            <span class="cert-pill">Hausarztmodell</span>
+          </div>
+          <p style="color:var(--text-muted);">Dr. Bartmann vereint medizinisches Fachwissen mit biologischer Expertise — eine seltene Kombination, die seinen ganzheitlichen Behandlungsansatz prägt. Als Facharzt für Allgemeinmedizin betreut er Patienten aller Altersgruppen und ist Ansprechpartner für alle Gesundheitsfragen.</p>
+          <p style="color:var(--text-muted); margin:0;">Als Praxisinhaber setzt er die mehr als 120-jährige Tradition der Praxis fort und verbindet dabei bewährte hausärztliche Fürsorge mit den Möglichkeiten moderner Medizin.</p>
+        </div>
+      </div>
+
+      <!-- Team Grid -->
+      <div style="margin-bottom:32px;">
+        <span class="section-label">Medizinische Fachangestellte</span>
+        <h2>Unser Team.</h2>
+      </div>
+      <div class="team-grid">
+        <article class="team-card" aria-labelledby="mfa1-name">
+          <div class="team-avatar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-card__name" id="mfa1-name">Ann-Kathrin Wombacher</div>
+          <div class="team-card__role">Medizinische Fachangestellte</div>
+          <div style="margin: 8px 0;">
+            <span class="cert-pill">VERAH</span>
+            <span class="cert-pill">NÄPA</span>
+            <span class="cert-pill">BEAH</span>
+            <span class="cert-pill">Primary Care</span>
+          </div>
+          <p class="team-card__certs">Hochqualifizierte MFA mit umfangreichen Zusatzqualifikationen in der Versorgungsassistenz und Patientenbetreuung.</p>
+        </article>
+
+        <article class="team-card" aria-labelledby="mfa2-name">
+          <div class="team-avatar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-card__name" id="mfa2-name">Saskia Junker</div>
+          <div class="team-card__role">Medizinische Fachangestellte</div>
+          <div style="margin: 8px 0;"><span class="cert-pill">VERAH</span></div>
+          <p class="team-card__certs">VERAH-zertifizierte MFA — zuständig für Hausbesuche und Patientenversorgung außerhalb der Praxis.</p>
+        </article>
+
+        <article class="team-card" aria-labelledby="mfa3-name">
+          <div class="team-avatar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-card__name" id="mfa3-name">Fouzia Habibou</div>
+          <div class="team-card__role">Medizinische Fachangestellte</div>
+          <div style="margin: 8px 0;"><span class="cert-pill">Personalleitung (stv.)</span><span class="cert-pill">Abrechnung</span></div>
+          <p class="team-card__certs">Zuständig für Abrechnung, Personalverwaltung und reibungslose Praxisorganisation.</p>
+        </article>
+
+        <article class="team-card" aria-labelledby="mfa4-name">
+          <div class="team-avatar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-card__name" id="mfa4-name">Sila Erol</div>
+          <div class="team-card__role">Medizinische Fachangestellte</div>
+          <div style="margin: 8px 0;"><span class="cert-pill">Abrechnung</span></div>
+          <p class="team-card__certs">Spezialisiert auf Abrechnung und Verwaltung — sorgt für einen reibungslosen Praxisbetrieb.</p>
+        </article>
+
+        <article class="team-card" aria-labelledby="mfa5-name">
+          <div class="team-avatar" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-card__name" id="mfa5-name">Yagmur Demirel</div>
+          <div class="team-card__role">Medizinische Fachangestellte</div>
+          <p class="team-card__certs" style="margin-top:8px;">Engagierte MFA in der Patientenbetreuung und dem Praxisalltag.</p>
+        </article>
+
+        <article class="team-card" aria-labelledby="mfa6-name">
+          <div class="team-avatar" style="border-color: var(--teal);" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-card__name" id="mfa6-name">Süeda Gül Yildiz</div>
+          <div class="team-card__role">Auszubildende MFA</div>
+          <div style="margin: 8px 0;"><span class="cert-pill" style="background:rgba(45,138,94,.1);color:var(--green);border-color:rgba(45,138,94,.2);">In Ausbildung</span></div>
+          <p class="team-card__certs">Unsere engagierte Auszubildende — die nächste Generation der Praxis.</p>
+        </article>
+      </div>
+
+      <!-- VERAH Erklärung -->
+      <div class="verah-box" role="complementary" aria-labelledby="verah-title">
+        <h3 id="verah-title">Was bedeuten die Qualifikationen für Sie als Patient?</h3>
+        <p style="color:var(--text-muted); font-size:.93rem;">Unsere Mitarbeiterinnen tragen besondere Zertifizierungen — hier erklären wir, was das für Sie bedeutet:</p>
+        <div class="verah-def">
+          <div class="verah-def-item"><strong>VERAH</strong><span>Versorgungsassistentin in der Hausarztpraxis — zuständig für Hausbesuche bei Patienten, die nicht in die Praxis kommen können.</span></div>
+          <div class="verah-def-item"><strong>NÄPA</strong><span>Nicht-ärztliche Praxisassistentin — erweiterte Kompetenzen in der eigenständigen Patientenbetreuung und Hausbesuchen.</span></div>
+          <div class="verah-def-item"><strong>BEAH</strong><span>Betreuungsassistentin in der Hausarztpraxis — spezialisiert auf die Betreuung älterer und pflegebedürftiger Patienten.</span></div>
+          <div class="verah-def-item"><strong>Primary Care</strong><span>Primary Care Management — Koordination der hausärztlichen Versorgung und Patientensteuerung.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container" style="position:relative;z-index:1;">
+      <h2>Jetzt Termin vereinbaren.</h2>
+      <p>Unser Team freut sich auf Sie — bequem online oder per Telefon.</p>
+      <div class="cta-btns">
+        <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="btn btn--green">Online Termin buchen</a>
+        <a href="kontakt.html" class="btn btn--outline">Kontakt aufnehmen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__logo-name">Dr. Bartmann</div>
+        <span class="footer__logo-sub">Hausarztpraxis · Seit 1904</span>
+        <p class="footer__desc">Facharzt für Allgemeinmedizin in Aschaffenburg. Seit über 120 Jahren Ihre vertrauensvolle Hausarztpraxis.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer__links">
+          <li><a href="index.html">Startseite</a></li>
+          <li><a href="sprechzeiten.html">Sprechzeiten</a></li>
+          <li><a href="praxis.html">Über die Praxis</a></li>
+          <li><a href="team.html">Unser Team</a></li>
+          <li><a href="leistungen.html">Leistungen</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Herrleinstraße 43, 63739 Aschaffenburg</span></div>
+        <div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+4960212228" style="color:rgba(255,255,255,.7)">06021 / 22289</a></span></div>
+        <div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span><a href="mailto:praxis@dr-bartmann.com" style="color:rgba(255,255,255,.7)">praxis@dr-bartmann.com</a></span></div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2024 Hausarztpraxis Dr. med. Stephan Bartmann · Aschaffenburg</span>
+      <div class="footer__bottom-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const t = document.getElementById('navToggle');
+  const m = document.getElementById('navMobile');
+  t.addEventListener('click', () => { const o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+</script>
+</body>
+</html>

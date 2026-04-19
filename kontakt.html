@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt – Hausarztpraxis Dr. Bartmann Aschaffenburg – Herrleinstraße 43</title>
+  <meta name="description" content="Kontaktieren Sie die Hausarztpraxis Dr. med. Bartmann in Aschaffenburg: Herrleinstraße 43, Tel. 06021/22289. Kontaktformular, Anfahrt und Notfallnummern.">
+  <link rel="canonical" href="https://www.dr-bartmann.com/kontakt/">
+  <meta property="og:title" content="Kontakt – Hausarztpraxis Dr. Bartmann Aschaffenburg">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .contact-grid { display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: start; }
+    @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-info-card { background: var(--navy); border-radius: var(--radius-lg); padding: 36px; color: rgba(255,255,255,.8); }
+    .contact-info-card h3 { color: #fff; margin-bottom: 24px; }
+    .contact-info-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+    .contact-info-item svg { width: 20px; height: 20px; stroke: var(--gold); flex-shrink: 0; margin-top: 2px; }
+    .contact-info-item strong { color: #fff; display: block; margin-bottom: 2px; }
+    .contact-info-item span, .contact-info-item a { font-size: .9rem; color: rgba(255,255,255,.7); }
+    .contact-info-item a { transition: color var(--ease); }
+    .contact-info-item a:hover { color: #fff; }
+    .hours-mini { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); }
+    .hours-mini h4 { color: #fff; margin-bottom: 12px; font-size: .95rem; }
+    .hours-mini-row { display: flex; justify-content: space-between; font-size: .85rem; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .hours-mini-row:last-child { border-bottom: none; }
+    .hours-mini-row span:first-child { color: rgba(255,255,255,.6); }
+    .hours-mini-row span:last-child  { color: #fff; }
+    .map-placeholder {
+      background: var(--muted); border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid var(--border); margin-top: 32px;
+    }
+    .map-placeholder iframe { display: block; width: 100%; height: 300px; border: none; }
+    .success-msg { display: none; background: rgba(45,138,94,.1); border: 1px solid rgba(45,138,94,.3); border-radius: var(--radius); padding: 16px 20px; margin-top: 16px; color: var(--green); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Dr. Bartmann</span>
+        <span class="nav__logo-sub">Hausarztpraxis · Seit 1904</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="sprechzeiten.html">Sprechzeiten</a></li>
+        <li class="nav__drop">
+          <button class="nav__drop-btn">Praxis <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="nav__drop-menu">
+            <a href="praxis.html">Über uns</a>
+            <a href="team.html">Unser Team</a>
+            <a href="fachgebiete.html">Fachgebiete</a>
+            <a href="leistungen.html">Leistungen</a>
+          </div>
+        </li>
+        <li><a href="rezepte.html">Rezepte</a></li>
+        <li><a href="kontakt.html" class="active">Kontakt</a></li>
+      </ul>
+      <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="nav__cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Jetzt Termin buchen
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a href="index.html">Startseite</a><a href="sprechzeiten.html">Sprechzeiten</a>
+    <a href="praxis.html">Über uns</a><a href="team.html">Unser Team</a>
+    <a href="fachgebiete.html">Fachgebiete</a><a href="leistungen.html">Leistungen</a>
+    <a href="rezepte.html">Rezepte</a><a href="kontakt.html">Kontakt</a>
+    <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="nav__cta">Jetzt Termin buchen</a>
+  </div>
+</nav>
+
+<nav class="breadcrumb"><div class="container"><div class="breadcrumb__inner">
+  <a href="index.html">Startseite</a>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  <span aria-current="page">Kontakt</span>
+</div></div></nav>
+
+<header class="page-header">
+  <div class="container">
+    <div class="heritage-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Kontakt
+    </div>
+    <h1>Wir sind für Sie da.</h1>
+    <p>Schreiben Sie uns, rufen Sie an oder besuchen Sie uns in der Herrleinstraße 43 in Aschaffenburg.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section section--white">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Formular -->
+        <div>
+          <span class="section-label">Kontaktformular</span>
+          <h2 style="margin-bottom:8px;">Nachricht senden.</h2>
+          <p style="color:var(--text-muted); margin-bottom:32px;">Für Terminanfragen nutzen Sie bitte unsere Online-Buchung via Doctolib. Für allgemeine Fragen können Sie uns über dieses Formular erreichen.</p>
+
+          <div style="margin-bottom:24px;">
+            <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="btn btn--green" style="width:100%;justify-content:center;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Termin online buchen (Doctolib)
+            </a>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+            <div style="flex:1;height:1px;background:var(--border);"></div>
+            <span style="color:var(--text-muted);font-size:.85rem;">oder Nachricht senden</span>
+            <div style="flex:1;height:1px;background:var(--border);"></div>
+          </div>
+
+          <form id="contactForm" novalidate action="mailto:praxis@dr-bartmann.com" method="post" enctype="text/plain">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div class="form-group">
+                <label for="fname">Vorname <span class="req">*</span></label>
+                <input type="text" id="fname" name="vorname" required autocomplete="given-name" placeholder="Max">
+              </div>
+              <div class="form-group">
+                <label for="lname">Nachname <span class="req">*</span></label>
+                <input type="text" id="lname" name="nachname" required autocomplete="family-name" placeholder="Mustermann">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">E-Mail-Adresse <span class="req">*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="max@beispiel.de">
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefonnummer</label>
+              <input type="tel" id="phone" name="telefon" autocomplete="tel" placeholder="06021 / ...">
+            </div>
+            <div class="form-group">
+              <label for="subject">Betreff <span class="req">*</span></label>
+              <select id="subject" name="betreff" required>
+                <option value="">Bitte wählen...</option>
+                <option>Allgemeine Anfrage</option>
+                <option>Rezept / Überweisung</option>
+                <option>Laborbefund</option>
+                <option>Frage zu Öffnungszeiten</option>
+                <option>Sonstiges</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Ihre Nachricht <span class="req">*</span></label>
+              <textarea id="message" name="nachricht" required placeholder="Ihre Nachricht an uns..."></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="privacy" name="datenschutz" required>
+              <label for="privacy">
+                Ich habe die <a href="datenschutz.html" target="_blank">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Daten zur Bearbeitung meiner Anfrage gespeichert werden. <span class="req">*</span>
+              </label>
+            </div>
+            <button type="submit" class="btn btn--green" style="width:100%;justify-content:center;">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              Nachricht senden
+            </button>
+          </form>
+          <div class="success-msg" id="successMsg" role="alert">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;display:inline;vertical-align:middle;margin-right:8px"><polyline points="20 6 9 17 4 12"/></svg>
+            Vielen Dank! Ihre Nachricht wurde gesendet. Wir melden uns bald bei Ihnen.
+          </div>
+        </div>
+
+        <!-- Kontaktinfo -->
+        <div>
+          <div class="contact-info-card">
+            <h3>Kontaktdaten</h3>
+            <div class="contact-info-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <div>
+                <strong>Adresse</strong>
+                <span>Herrleinstraße 43<br>63739 Aschaffenburg</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <div>
+                <strong>Telefon</strong>
+                <a href="tel:+4960212228">06021 / 22289</a>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+              <div>
+                <strong>Fax</strong>
+                <span>06021 / 15961</span>
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <div>
+                <strong>E-Mail</strong>
+                <a href="mailto:praxis@dr-bartmann.com">praxis@dr-bartmann.com</a>
+              </div>
+            </div>
+
+            <div class="hours-mini">
+              <h4>Öffnungszeiten</h4>
+              <div class="hours-mini-row"><span>Mo · Di · Do</span><span>7:15–13:00 &amp; 14–17 Uhr</span></div>
+              <div class="hours-mini-row"><span>Mi · Fr</span><span>7:15–13:00 Uhr</span></div>
+            </div>
+
+            <div class="hours-mini">
+              <h4>Telefonzeiten</h4>
+              <div class="hours-mini-row"><span>Mo–Do</span><span>10:30–13:00 &amp; 15–16:30</span></div>
+              <div class="hours-mini-row"><span>Mi · Fr</span><span>10:30–12:30 Uhr</span></div>
+            </div>
+          </div>
+
+          <!-- Notfall -->
+          <div class="emergency-box" style="margin-top:24px;">
+            <h3>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Notfall &amp; Bereitschaft
+            </h3>
+            <div class="emergency-num">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;stroke:#DC2626;flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Kassenärztlicher Bereitschaft: <strong>116 117</strong>
+            </div>
+            <div class="emergency-num">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;stroke:#DC2626;flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Notarzt / Rettungsdienst: <strong>112</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Karte -->
+      <div class="map-placeholder" style="margin-top:48px;">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2554.812!2d9.1488!3d49.9725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a2266d30e45955%3A0x1!2sHerrleinstra%C3%9Fe+43%2C+63739+Aschaffenburg!5e0!3m2!1sde!2sde!4v1"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Standort Hausarztpraxis Dr. Bartmann, Herrleinstraße 43, Aschaffenburg">
+        </iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><div class="footer__logo-name">Dr. Bartmann</div><span class="footer__logo-sub">Hausarztpraxis · Seit 1904</span><p class="footer__desc">Facharzt für Allgemeinmedizin in Aschaffenburg. Seit über 120 Jahren Ihre vertrauensvolle Hausarztpraxis.</p></div>
+      <div><h4>Navigation</h4><ul class="footer__links"><li><a href="index.html">Startseite</a></li><li><a href="sprechzeiten.html">Sprechzeiten</a></li><li><a href="praxis.html">Über die Praxis</a></li><li><a href="team.html">Unser Team</a></li><li><a href="leistungen.html">Leistungen</a></li><li><a href="rezepte.html">Rezepte</a></li></ul></div>
+      <div><h4>Kontakt</h4><div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Herrleinstraße 43, 63739 Aschaffenburg</span></div><div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+4960212228" style="color:rgba(255,255,255,.7)">06021 / 22289</a></span></div></div>
+    </div>
+    <div class="footer__bottom"><span>© 2024 Hausarztpraxis Dr. med. Stephan Bartmann · Aschaffenburg</span><div class="footer__bottom-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div>
+  </div>
+</footer>
+
+<script>
+  const t = document.getElementById('navToggle');
+  const m = document.getElementById('navMobile');
+  t.addEventListener('click', () => { const o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const required = this.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(el => {
+      if (!el.value || (el.type === 'checkbox' && !el.checked)) {
+        el.style.borderColor = '#DC2626';
+        valid = false;
+      } else { el.style.borderColor = ''; }
+    });
+    if (valid) {
+      document.getElementById('successMsg').style.display = 'block';
+      this.reset();
+      this.style.display = 'none';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leistungen – EKG, Labor, Ultraschall, DMP – Hausarztpraxis Dr. Bartmann Aschaffenburg</title>
+  <meta name="description" content="Leistungsangebot der Hausarztpraxis Dr. Bartmann: EKG, Belastungs-EKG, Laboruntersuchungen, Lungenfunktion, 24h-Blutdruck, Ultraschall, Hautkrebsscreening, DMP, Impfberatung und mehr.">
+  <link rel="canonical" href="https://www.dr-bartmann.com/praxis/leistungen/">
+  <meta property="og:title" content="Leistungen – Hausarztpraxis Dr. Bartmann Aschaffenburg">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .leistung-row {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .leistung-row:last-child { border-bottom: none; }
+    .leistung-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      background: rgba(42,122,140,.1); display: flex; align-items: center;
+      justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .leistung-icon svg { width: 22px; height: 22px; stroke: var(--teal); }
+    .leistung-row h4 { color: var(--navy); margin-bottom: 4px; font-size: 1.05rem; }
+    .leistung-row p  { color: var(--text-muted); font-size: .88rem; margin: 0; }
+    .kasse-badge {
+      display: inline-block; font-size: .7rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 100px; margin-left: 8px; vertical-align: middle;
+    }
+    .kasse-gkv { background: rgba(45,138,94,.1); color: var(--green); border: 1px solid rgba(45,138,94,.2); }
+    .kasse-igel { background: rgba(201,150,63,.1); color: var(--gold); border: 1px solid rgba(201,150,63,.2); }
+    .category-block { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .category-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; padding-bottom: 16px; border-bottom: 2px solid var(--muted); }
+    .category-head-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .category-head-icon svg { width: 24px; height: 24px; stroke: #fff; }
+    .category-head h3 { color: var(--navy); margin: 0; }
+  </style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Hauptnavigation">
+  <div class="container">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-name">Dr. Bartmann</span>
+        <span class="nav__logo-sub">Hausarztpraxis · Seit 1904</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="index.html">Startseite</a></li>
+        <li><a href="sprechzeiten.html">Sprechzeiten</a></li>
+        <li class="nav__drop">
+          <button class="nav__drop-btn">Praxis <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="nav__drop-menu">
+            <a href="praxis.html">Über uns</a>
+            <a href="team.html">Unser Team</a>
+            <a href="fachgebiete.html">Fachgebiete</a>
+            <a href="leistungen.html" class="active">Leistungen</a>
+          </div>
+        </li>
+        <li><a href="rezepte.html">Rezepte</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+      <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="nav__cta">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Jetzt Termin buchen
+      </a>
+      <button class="nav__toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a href="index.html">Startseite</a><a href="sprechzeiten.html">Sprechzeiten</a>
+    <a href="praxis.html">Über uns</a><a href="team.html">Unser Team</a>
+    <a href="fachgebiete.html">Fachgebiete</a><a href="leistungen.html">Leistungen</a>
+    <a href="rezepte.html">Rezepte</a><a href="kontakt.html">Kontakt</a>
+    <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="nav__cta">Jetzt Termin buchen</a>
+  </div>
+</nav>
+
+<nav class="breadcrumb"><div class="container"><div class="breadcrumb__inner">
+  <a href="index.html">Startseite</a>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  <a href="praxis.html">Praxis</a>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  <span aria-current="page">Leistungen</span>
+</div></div></nav>
+
+<header class="page-header">
+  <div class="container">
+    <div class="heritage-badge">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Leistungsangebot
+    </div>
+    <h1>Unsere Leistungen.</h1>
+    <p>Von der Diagnostik über Vorsorge bis zu Disease-Management-Programmen — wir bieten Ihnen ein breites Spektrum hausärztlicher Leistungen.</p>
+  </div>
+</header>
+
+<main>
+  <section class="section section--white">
+    <div class="container">
+
+      <div style="margin-bottom:36px;" class="info-box info-box--gold">
+        <p><strong>Hinweis zu Kassenleistungen:</strong> Die meisten unserer Leistungen werden von gesetzlichen und privaten Krankenversicherungen übernommen. Individuelle Gesundheitsleistungen (IGeL) werden separat ausgewiesen. Sprechen Sie uns gerne an.</p>
+      </div>
+
+      <!-- Diagnostik -->
+      <div class="category-block">
+        <div class="category-head">
+          <div class="category-head-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div><h3>Diagnostik</h3></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div><h4>EKG (Ruhe-EKG) <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Messung der elektrischen Herzaktivität in Ruhe — schnell und schmerzlos. Wichtige Grundlage für die Herzbeurteilung.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div><h4>Belastungs-EKG <span class="kasse-badge kasse-gkv">GKV</span></h4><p>EKG unter körperlicher Belastung (Fahrrad-Ergometrie) zur Beurteilung der Herzleistung und Erkennung von Durchblutungsstörungen.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5m4 0h10m0-11v11m0 0H5"/></svg></div>
+          <div><h4>Laboruntersuchungen <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Großes Blutbild, Cholesterin, Nierenwerte, Leberwerte, Schilddrüsenhormone, Entzündungsparameter und mehr. Mo–Fr 08:00–10:00 Uhr (nüchtern).</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+          <div><h4>Lungenfunktionsprüfung (Spirometrie) <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Messung der Lungenfunktion und Atemwegsobstruktion — wichtig bei Asthma, COPD und anderen Lungenerkrankungen.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+          <div><h4>24h-Blutdruckmessung <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Kontinuierliche Blutdruckmessung über 24 Stunden — aussagekräftiger als Einzelmessungen in der Praxis, erkennt versteckten Bluthochdruck.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <div><h4>Ultraschalluntersuchungen <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Sonographie des Abdomens (Bauchorgane) und weiterer Körperbereiche — strahlenarm und sofort auswertbar.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div><h4>Blutzucker-Tagesprofil <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Engmaschige Blutzuckermessung an einem Tag — wichtig für die Einstellung bei Diabetes mellitus. Mo/Di/Do zu festen Zeiten.</p></div>
+        </div>
+      </div>
+
+      <!-- Vorsorge -->
+      <div class="category-block">
+        <div class="category-head">
+          <div class="category-head-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div><h3>Vorsorge &amp; Prävention</h3></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <div><h4>Gesundheits-Check-up <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Umfassende Vorsorgeuntersuchung ab 35 Jahren — alle drei Jahre. Laborwerte, Blutdruck, BMI, Urin und ausführliches Arztgespräch.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><h4>Hautkrebsscreening <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Früherkennung von Hautkrebs — ab 35 Jahren alle zwei Jahre auf Kassenkosten. Schnelle, nicht-invasive Untersuchung.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <div><h4>Impfberatung &amp; Schutzimpfungen <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Aktueller Impfstatus, STIKO-Empfehlungen, Reiseimpfungen — wir beraten Sie umfassend und impfen auf Wunsch.</p></div>
+        </div>
+      </div>
+
+      <!-- DMP -->
+      <div class="category-block">
+        <div class="category-head">
+          <div class="category-head-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+          <div><h3>Disease-Management-Programme (DMP)</h3></div>
+        </div>
+        <p style="color:var(--text-muted); font-size:.93rem; margin-bottom:16px;">DMP sind strukturierte Behandlungsprogramme für chronische Erkrankungen — koordiniert und evidenzbasiert. Fragen Sie uns nach der Einschreibung.</p>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <div><h4>DMP Diabetes mellitus Typ 2 <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Strukturierte Diabetesbetreuung mit regelmäßigen Kontrollen, Schulungen und Zielwert-Monitoring.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+          <div><h4>DMP Asthma bronchiale <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Regelmäßige Lungenfunktionstests, Therapieanpassung und Schulungen für Asthma-Patienten.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+          <div><h4>DMP COPD <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Betreuung bei chronisch obstruktiver Lungenerkrankung — Verlaufskontrolle und individuelle Therapie.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div><h4>DMP Koronare Herzkrankheit (KHK) <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Strukturierte Herzbetreuung, Risikofaktor-Management und Prävention von Herzinfarkten.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <div><h4>DMP Brustkrebs <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Koordinierte Nachsorge und Verlaufskontrolle für Patientinnen nach Brustkrebserkrankung.</p></div>
+        </div>
+      </div>
+
+      <!-- Hausarztmodell -->
+      <div class="category-block">
+        <div class="category-head">
+          <div class="category-head-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div><h3>Hausarztmodell &amp; Sonderleistungen</h3></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+          <div><h4>Hausarztmodell (HZV) <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Einschreibung ins Hausarztmodell Ihrer Kasse — wir sind Ihr primärer Ansprechpartner und koordinieren alle Facharztkontakte. Manche Kassen bieten hierfür Bonusprogramme.</p></div>
+        </div>
+        <div class="leistung-row">
+          <div class="leistung-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>VERAH-Hausbesuche <span class="kasse-badge kasse-gkv">GKV</span></h4><p>Für Patienten, die nicht in die Praxis kommen können — unsere VERAH-Fachkräfte kommen zu Ihnen nach Hause oder ins Pflegeheim.</p></div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:40px;">
+        <a href="https://www.doctolib.de/einzelpraxis/aschaffenburg/praxis-dr-med-bartmann" target="_blank" rel="noopener" class="btn btn--green">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Termin buchen
+        </a>
+        <a href="fachgebiete.html" class="btn btn--outline-navy" style="margin-left:12px;">Unsere Fachgebiete</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div><div class="footer__logo-name">Dr. Bartmann</div><span class="footer__logo-sub">Hausarztpraxis · Seit 1904</span><p class="footer__desc">Facharzt für Allgemeinmedizin in Aschaffenburg. Seit über 120 Jahren Ihre vertrauensvolle Hausarztpraxis.</p></div>
+      <div><h4>Navigation</h4><ul class="footer__links"><li><a href="index.html">Startseite</a></li><li><a href="sprechzeiten.html">Sprechzeiten</a></li><li><a href="praxis.html">Über die Praxis</a></li><li><a href="team.html">Unser Team</a></li><li><a href="fachgebiete.html">Fachgebiete</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+      <div><h4>Kontakt</h4><div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Herrleinstraße 43, 63739 Aschaffenburg</span></div><div class="footer__contact-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span><a href="tel:+4960212228" style="color:rgba(255,255,255,.7)">06021 / 22289</a></span></div></div>
+    </div>
+    <div class="footer__bottom"><span>© 2024 Hausarztpraxis Dr. med. Stephan Bartmann · Aschaffenburg</span><div class="footer__bottom-links"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div>
+  </div>
+</footer>
+
+<script>
+  const t = document.getElementById('navToggle');
+  const m = document.getElementById('navMobile');
+  t.addEventListener('click', () => { const o = m.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+</script>
+</body>
+</html>
